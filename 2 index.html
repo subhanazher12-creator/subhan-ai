@@ -1,0 +1,453 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUBHAN AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      color: white;
+      background: #050510;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: #6c2cff;
+      filter: blur(180px);
+      opacity: .25;
+      top: -180px;
+      left: -150px;
+      animation: moveGlow 8s infinite alternate ease-in-out;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      background: #00c8ff;
+      filter: blur(180px);
+      opacity: .18;
+      bottom: -180px;
+      right: -150px;
+      animation: moveGlow2 9s infinite alternate ease-in-out;
+      z-index: -2;
+    }
+
+    @keyframes moveGlow {
+      from { transform: translate(0,0); }
+      to { transform: translate(220px,180px); }
+    }
+
+    @keyframes moveGlow2 {
+      from { transform: translate(0,0); }
+      to { transform: translate(-200px,-150px); }
+    }
+
+    nav {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(5,5,16,.55);
+      backdrop-filter: blur(15px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      animation: logoWave 2s infinite ease-in-out;
+    }
+
+    @keyframes logoWave {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    nav button {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px 60px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 100px);
+      font-weight: 900;
+      letter-spacing: -4px;
+      background: linear-gradient(90deg,#fff,#8b5cff,#00d9ff,#fff);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientMove 5s infinite linear;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0%; }
+      100% { background-position: 300%; }
+    }
+
+    .hero p {
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 18px;
+    }
+
+    .container {
+      width: min(1000px, 92%);
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .card h2 {
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.35);
+      color: white;
+      border-radius: 15px;
+      padding: 18px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #7d4dff;
+      box-shadow: 0 0 25px rgba(125,77,255,.2);
+    }
+
+    .generate {
+      margin-top: 15px;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg,#6c2cff,#00aaff);
+      transition: .25s;
+    }
+
+    .generate:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(70,100,255,.35);
+    }
+
+    .generate:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 15px;
+      color: #aaa;
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    #result img {
+      max-width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.5);
+    }
+
+    .download {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .mini {
+      padding: 25px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .mini h3 {
+      margin-bottom: 10px;
+    }
+
+    .mini p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 50px 20px;
+      font-size: 14px;
+    }
+
+    @media(max-width:700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">SUBHAN AI</div>
+
+    <button onclick="document.getElementById('generator').scrollIntoView({behavior:'smooth'})">
+      Create
+    </button>
+  </nav>
+
+  <section class="hero">
+    <h1>SUBHAN AI</h1>
+    <p>Create amazing AI images from your imagination.</p>
+  </section>
+
+  <main class="container">
+
+    <section class="card" id="generator">
+      <h2>🖼️ AI Image Generator</h2>
+      <p>Describe what you want to create.</p>
+
+      <textarea id="prompt"
+        placeholder="Example: A futuristic samurai standing beside a purple lake, cinematic lighting..."></textarea>
+
+      <button class="generate" id="generateBtn" onclick="generateImage()">
+        ✨ Generate Image
+      </button>
+
+      <div id="status"></div>
+
+      <div id="result">
+        <img id="generatedImage" alt="Generated AI image">
+        <br>
+        <a id="downloadBtn" class="download" download="subhan-ai-image.jpg">
+          Download Image
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🚀 More AI Tools</h2>
+      <p>More SUBHAN AI tools can be added here.</p>
+
+      <div class="grid">
+
+        <div class="mini">
+          <h3>🖼️ Image</h3>
+          <p>Generate AI artwork from text.</p>
+        </div>
+
+        <div class="mini">
+          <h3>🎬 Video</h3>
+          <p>Video generation can be added later.</p>
+        </div>
+
+        <div class="mini">
+          <h3>🤖 AI Chat</h3>
+          <p>Your AI assistant can be added here.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>About SUBHAN AI</h2>
+      <p>
+        SUBHAN AI is an experimental AI platform designed to turn ideas
+        into creative digital content.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <p>
+        Email:
+        <a href="mailto:subhanazher45@gmail.com" style="color:#8b7cff;">
+          subhanazher45@gmail.com
+        </a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Privacy Policy</h2>
+      <p>
+        SUBHAN AI does not intentionally collect personal information
+        through this website. Prompts entered into the image generator
+        are sent to the image-generation service to process your request.
+        Do not enter passwords, payment information, or other sensitive
+        personal information into prompts.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 SUBHAN AI — Built with AI ✨
+  </footer>
+
+  <script>
+
+    // Your Cloudflare Worker
+    const API_URL =
+      "https://subhan-ai-api.subhanazher12.workers.dev";
+
+    async function generateImage() {
+
+      const prompt =
+        document.getElementById("prompt").value.trim();
+
+      const button =
+        document.getElementById("generateBtn");
+
+      const status =
+        document.getElementById("status");
+
+      const result =
+        document.getElementById("result");
+
+      const image =
+        document.getElementById("generatedImage");
+
+      const download =
+        document.getElementById("downloadBtn");
+
+      if (!prompt) {
+        status.textContent =
+          "⚠️ Please enter a prompt first.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "✨ Creating...";
+      status.textContent = "Generating your image...";
+      result.style.display = "none";
+
+      try {
+
+        const url =
+          API_URL +
+          "/generate-image?prompt=" +
+          encodeURIComponent(prompt);
+
+        const response =
+          await fetch(url);
+
+        if (!response.ok) {
+          const errorText =
+            await response.text();
+
+          throw new Error(
+            errorText || "Generation failed"
+          );
+        }
+
+        const blob =
+          await response.blob();
+
+        const imageURL =
+          URL.createObjectURL(blob);
+
+        image.src = imageURL;
+        download.href = imageURL;
+
+        result.style.display = "block";
+
+        status.textContent =
+          "✅ Image generated successfully!";
+
+      } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+          "❌ " + error.message;
+
+      } finally {
+
+        button.disabled = false;
+        button.textContent =
+          "✨ Generate Image";
+
+      }
+    }
+
+  </script>
+
+</body>
+</html>
+```
